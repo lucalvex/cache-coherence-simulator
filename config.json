@@ -1,0 +1,8 @@
+{
+  "num_processors": 4,
+  "private_cache_lines": 8,
+  "shared_cache_lines": 64,
+  "block_size": 32,
+  "replacement_policy": "lru",
+  "log_file": "saida.txt"
+}

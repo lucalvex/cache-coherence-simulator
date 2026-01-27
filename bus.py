@@ -49,12 +49,14 @@ class Bus:
         continue
       linha, idx = cache.buscar_linha(endereco)
       if linha and linha.estado in ('M', 'S'):
-        # writeback para shared (simulado)
-        self.shared.inserir_ou_atalizar(endereco='S')
-        acoes.append((pid, 'M->I (writeback e invalidado)'))
-      else: 
-        acoes.append((pid, 'S->I (invalidado)'))
-      cache.invalidar(endereco)
+        if linha.estado == 'M':
+          # writeback para shared (simulado)
+          self.shared.inserir_ou_atalizar(endereco, estado='S')
+          acoes.append((pid, 'M->I (writeback e invalidado)'))
+        else: 
+          acoes.append((pid, 'S->I (invalidado)'))
+        cache.invalidar(endereco)
+    return acoes
   
   # BusUpgr: outras cópias S são invalidadas (sem transferir dados)
   def broadcast_busUpgr(

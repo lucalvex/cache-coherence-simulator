@@ -38,13 +38,14 @@ class Cache:
     tamanho_linha: int,
     politica_subs: str='lru'
   ):
+    
     self.nome = nome
     self.total_linhas = total_linhas
     self.tamanho_linha = tamanho_linha
     self.politica_subs = politica_subs
     
     # conjunto único (totalmente associativo): lista de linhas 
-    self.linhas: List[CacheLine] = (CacheLine() for _ in range(total_linhas))
+    self.linhas = [CacheLine() for _ in range(total_linhas)]
     self.tempo = 0
     self.fifo_counter = 0
     
@@ -123,16 +124,22 @@ class Cache:
   
   # Retorna representação amigável do conteúdo da cache (endereço reconstruídos)
   def listar_conteudo(self) -> List[str]:
-    res = []
+    resultado  = []
     for l in self.linhas:
       if l.tag is None:
-        res.append('I')
+        resultado .append('I')
       else: 
         # reconstrói endereço do bloco (tag * tamanho_linhas)
         addr = l.tag * self.tamanho_linha
-        res.append(f"{hex(addr)}:{l.estado}")
-    return res
+        resultado .append(f"{hex(addr)}:{l.estado}")
+    return resultado 
   
-  def __repr__(self):
-    return f"Cache {self.nome}: " + " ".join(repr(x) for x in self.linhas)
+  def listar_conteudo_com_estado(self):
+    lista = []
+    for linha in self.linhas:
+      if linha.tag is None:
+        lista.append(("", ""))  
+      else:
+        lista.append((hex(linha.tag), linha.estado))
+    return lista
     
